@@ -6,10 +6,18 @@ export interface FetchResponse<T> {
   results: T[];
 }
 
+const rawgApiKey = import.meta.env.VITE_RAWG_API_KEY;
+
+if (!rawgApiKey) {
+  console.error(
+    "Missing VITE_RAWG_API_KEY. Set it in .env (local) or Vercel Environment Variables."
+  );
+}
+
 const axiosInstance = axios.create({
   baseURL: "https://api.rawg.io/api",
   params: {
-    key: "cf141c39679441509a5ff0f3266e22c2",
+    key: rawgApiKey,
   },
 });
 
